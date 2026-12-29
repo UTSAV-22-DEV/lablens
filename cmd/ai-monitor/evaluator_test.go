@@ -2,6 +2,10 @@ package main
 
 import "testing"
 
+func intPtr(value int) *int {
+	return &value
+}
+
 func TestEvaluate(t *testing.T) {
 
 	tests := []struct {
@@ -10,6 +14,10 @@ func TestEvaluate(t *testing.T) {
 		exists   bool
 		want     string
 	}{
+		{"high CPU with unknown memory", Workload{1, 9, nil}, true, "INCOMPLETE"},
+		{"invalid before limits", Workload{-1, 9, intPtr(8193)}, true, "INVALID"},
+		{"stopped before limits", Workload{0, 9, intPtr(8193)}, true, "STOPPED"},
+		{"invalid before stopped", Workload{0, 9, intPtr(-1)}, true, "INVALID"},
 		{
 			"healthy model",
 			Workload{2, 4, intPtr(4096)},

@@ -1,0 +1,12 @@
+{
+  "llama": {
+    "replicas": 2,
+    "cpu": 4,
+    "memory": 8192
+  },
+  "mistral": {
+    "replicas": 1,
+    "cpu": 6,
+    "memory": 12288
+  }
+}

@@ -17,10 +17,6 @@ func evaluate(w Workload, exists bool) string {
 		return "MISSING"
 	}
 
-	if w.CPU > MaxCPU && *w.Memory > MaxMemory {
-		return "MULTIPLE_VIOLATIONS"
-	}
-
 	if w.Replicas < 0 || w.CPU < 0 {
 		return "INVALID"
 	}
@@ -35,6 +31,10 @@ func evaluate(w Workload, exists bool) string {
 
 	if w.Memory == nil {
 		return "INCOMPLETE"
+	}
+
+	if w.CPU > MaxCPU && *w.Memory > MaxMemory {
+		return "MULTIPLE_VIOLATIONS"
 	}
 
 	if *w.Memory > MaxMemory {
